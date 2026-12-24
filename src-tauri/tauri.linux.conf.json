@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
+  "productName": "Project Anonymous",
+  "app": {
+    "windows": [
+      {
+        "title": "Project Anonymous",
+        "width": 1280,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false,
+        "visible": false,
+        "decorations": false,
+        "transparent": false,
+        "dragDropEnabled": false,
+        "backgroundThrottling": "disabled"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' http://ipc.localhost; connect-src 'self' ipc: blob: http://ipc.localhost http://tauri.localhost http://localhost:* http://127.0.0.1:* https://lu-labs.ai https://lrrhheztdytyfpizvuup.supabase.co https://civitai.com https://*.civitai.com https://huggingface.co https://*.huggingface.co https://ollama.com https://openrouter.ai https://api.openai.com https://api.groq.com https://api.together.xyz https://api.deepseek.com https://api.mistral.ai https://api.minimax.io https://api.anthropic.com ws://localhost:* ws://127.0.0.1:*; img-src 'self' data: blob: http://localhost:* http://127.0.0.1:* https://lrrhheztdytyfpizvuup.supabase.co https://*.civitai.com https://*.githubusercontent.com; media-src 'self' blob: http://localhost:* http://127.0.0.1:* https://lrrhheztdytyfpizvuup.supabase.co https://lu-labs.ai; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self' http://127.0.0.1:*"
+    }
+  },
+  "bundle": {
+    "externalBin": [
+      "bin/lu-llama-server",
+      "bin/lu-llama-cvector-generator"
+    ],
+    "linux": {
+      "appimage": {
+        "files": {
+          "/usr/lib/libayatana-appindicator3.so.1": "/usr/lib/x86_64-linux-gnu/libayatana-appindicator3.so.1"
+        }
+      }
+    },
+    "resources": {
+      "resources/whisper_server.py": "resources/whisper_server.py",
+      "resources/voice_loop/lu_voice_loop/*.py": "resources/voice_loop/lu_voice_loop/",
+      "resources/voice_loop/requirements.txt": "resources/voice_loop/requirements.txt",
+      "resources/voice_loop/models.json": "resources/voice_loop/models.json",
+      "resources/voice_loop/python.json": "resources/voice_loop/python.json",
+      "resources/llama/x86_64-unknown-linux-gnu/*": "llama/",
+      "resources/abliterate/lu_abliterate.py": "resources/abliterate/lu_abliterate.py",
+      "resources/abliterate/requirements.txt": "resources/abliterate/requirements.txt",
+      "resources/abliterate/constraints.txt": "resources/abliterate/constraints.txt"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "projectanonymous"
+        ]
+      }
+    }
+  }
+}
